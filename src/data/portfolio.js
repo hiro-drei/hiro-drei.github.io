@@ -25,7 +25,7 @@ export const portfolioData = {
         "A locally hosted financial tracking application built to record, categorize, and analyze income and expenses with persistent relational storage.",
       tech: ["C#", "JavaScript", "HTML", "CSS", "MySQL"],
       isPrivate: true,
-      githubUrl: null,
+      githubUrl: "https://github.com/joaquingabrielcruz54-jpg/Financial-tracker.git",
       highlights: [
         "Designed relational MySQL schema for transactions and categories",
         "Built C# backend endpoints with a responsive HTML/CSS/JS frontend",
