@@ -91,7 +91,7 @@ export const portfolioData = {
             "A client-side Roblox server browser UI that fetches active server instances, displays region and player counts, and teleports players on click.",
           tech: ["Luau", "Roblox UI", "TeleportService"],
           isPrivate: false,
-          githubUrl: "https://gist.githubusercontent.com/hiro-drei/51a55e9b5a6c61da8ecd97d755387eb7/raw/3c8a6cefa70b3f3f223aa5b0bcd56ad82abd3484/gistfile1.txt",
+          githubUrl: "https://gist.githubusercontent.com/hiro-drei/51a55e9b5a6c61da8ecd97d755387eb7/raw/a07016afffbcb05857745b10052119f637063397/gistfile1.txt",
           previewUrl: null,
           previewImage: null,
           previewPdf: null,
