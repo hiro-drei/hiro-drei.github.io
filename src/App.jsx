@@ -251,6 +251,22 @@ export default function App() {
                   className="modal-iframe"
                 />
               </div>
+            ) : previewProject.previewPdf ? (
+              <div className="modal-iframe-wrap">
+                <iframe
+                  src={`${previewProject.previewPdf}#toolbar=0&navpanes=0`}
+                  title={`${previewProject.title} PDF`}
+                  className="modal-iframe"
+                />
+              </div>
+            ) : previewProject.previewImage ? (
+              <div className="modal-body">
+                <img
+                  src={previewProject.previewImage}
+                  alt={previewProject.title}
+                  className="modal-image"
+                />
+              </div>
             ) : (
               <div className="modal-body">
                 <p className="modal-desc">{previewProject.description}</p>
