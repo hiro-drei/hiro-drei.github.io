@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Soft Rounded App Tile Background (Maskable Safe Zone) -->
+  <rect width="512" height="512" rx="112" fill="#EEF3FF" />
+  <rect x="12" y="12" width="488" height="488" rx="100" fill="none" stroke="#D6E2FF" stroke-width="6" />
+
+  <!-- Three Philippine Stars (#FFC300) -->
+  <g fill="#FFC300" stroke="#111827" stroke-width="5" stroke-linejoin="round">
+    <!-- Top Center Star -->
+    <polygon points="256,42 266,72 298,72 272,90 282,120 256,102 230,120 240,90 214,72 246,72" />
+    <!-- Left Star -->
+    <polygon points="84,166 93,192 121,192 98,208 107,234 84,218 61,234 70,208 47,192 75,192" />
+    <!-- Right Star -->
+    <polygon points="428,166 437,192 465,192 442,208 451,234 428,218 405,234 414,208 391,192 419,192" />
+  </g>
+
+  <!-- Rising Philippine Sun Rays (#FFC300) -->
+  <g fill="#FFC300" stroke="#111827" stroke-width="5" stroke-linejoin="round">
+    <!-- Center Top Ray -->
+    <polygon points="256,112 274,132 274,185 238,185 238,132" />
+    <!-- Left Diagonal Ray -->
+    <polygon points="168,144 192,140 222,190 192,206 164,164" />
+    <!-- Right Diagonal Ray -->
+    <polygon points="344,144 320,140 290,190 320,206 348,164" />
+    <!-- Far Left Ray -->
+    <polygon points="118,212 138,196 188,224 174,250 124,234" />
+    <!-- Far Right Ray -->
+    <polygon points="394,212 374,196 324,224 338,250 388,234" />
+    <!-- Sun Core Semi-Circle -->
+    <circle cx="256" cy="236" r="68" />
+  </g>
+
+  <!-- Folded Blue Bill / Card Peeking Out of Wallet -->
+  <g stroke="#111827" stroke-width="6" stroke-linejoin="round">
+    <path d="M188,242 L292,184 C300,180 310,183 314,191 L344,244 L188,244 Z" fill="#003AB8" />
+    <circle cx="268" cy="222" r="18" fill="#0052E0" />
+  </g>
+
+  <!-- Main Blue Wallet Body (#003AB8) -->
+  <rect x="108" y="236" width="296" height="206" rx="34" fill="#003AB8" stroke="#111827" stroke-width="7" />
+  <!-- Subtle Top Flap Highlight -->
+  <path d="M114,268 Q256,256 398,268" fill="none" stroke="#2563EB" stroke-width="5" opacity="0.65" />
+
+  <!-- Wallet Clasp Strap & Button -->
+  <path d="M324,306 L414,306 C424,306 432,314 432,324 L432,358 C432,368 424,376 414,376 L324,376 C305,376 290,360 290,341 C290,322 305,306 324,306 Z" fill="#002F96" stroke="#111827" stroke-width="7" />
+  <circle cx="326" cy="341" r="14" fill="#003AB8" stroke="#111827" stroke-width="6" />
+</svg>

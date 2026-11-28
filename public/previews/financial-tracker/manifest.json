@@ -1,0 +1,19 @@
+﻿{
+  "name": "BudgetPH — Track . Plan . Save",
+  "short_name": "BudgetPH",
+  "description": "Smart daily finance tracker in Philippine Peso (₱).",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F7F9FD",
+  "theme_color": "#0038A8",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

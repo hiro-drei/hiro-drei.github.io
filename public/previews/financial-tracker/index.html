@@ -1,0 +1,124 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="h-full bg-[#F7F9FD]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0038A8">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+    <link rel="apple-touch-icon" href="icons/icon.svg">
+    <title>BudgetPH — Track . Plan . Save</title>
+    <link rel="stylesheet" href="vendor/tailwind.css">
+    <link rel="stylesheet" href="vendor/fontawesome/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/serviceWorker.js')
+                    .catch(err => console.error('SW registration failed:', err));
+            });
+        }
+    </script>
+</head>
+
+<body class="h-full text-brand-dark bg-brand-bg antialiased flex flex-col selection:bg-brand-yellow selection:text-brand-dark">
+
+    <section id="view-landing" class="flex-1 flex flex-col justify-between min-h-screen">
+        <!-- Header Nav -->
+        <header class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="icons/icon.svg" alt="BudgetPH Logo" class="w-10 h-10 rounded-xl object-contain shadow-sm">
+                <div>
+                    <div class="flex items-center text-2xl font-extrabold tracking-tight leading-none">
+                        <span class="text-brand-blue">Budget</span>
+                        <span class="text-brand-yellow">PH</span>
+                    </div>
+                    <span class="text-[10px] font-semibold tracking-wider text-brand-muted block mt-0.5">TRACK · PLAN · SAVE</span>
+                </div>
+            </a>
+
+            <div id="landing-nav-actions" class="flex items-center gap-3">
+                <a id="nav-login-btn" href="auth.html?mode=login" class="px-5 py-2.5 rounded-full border-2 border-brand-blue text-brand-blue font-semibold text-sm hover:bg-brand-tint transition-all duration-200">
+                    Log-in
+                </a>
+                <a id="nav-signup-btn" href="auth.html?mode=signup" class="px-5 py-2.5 rounded-full bg-brand-yellow hover:bg-brand-yellowHover text-brand-dark font-semibold text-sm shadow-sm transition-all duration-200">
+                    Sign-up
+                </a>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <main class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 my-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-tint text-brand-blue text-xs font-bold uppercase tracking-wider">
+                    <span class="w-2 h-2 rounded-full bg-brand-yellow animate-pulse"></span>
+                    Smart Daily Finance Tracker
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brand-dark leading-tight tracking-tight">
+                    <span class="text-brand-blue">BudgetPH</span><br>
+                    <span class="text-brand-dark">Track . Plan . Save</span>
+                </h1>
+
+                <p class="text-lg text-brand-muted max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                    Keep track of your daily expenses in Philippine Peso (₱), plan your budget smartly, and make room for savings effortlessly.
+                </p>
+
+                <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                    <a id="get-started-btn" href="auth.html?mode=signup" class="w-full sm:w-auto px-8 py-4 rounded-full bg-brand-blue hover:bg-brand-blueHover text-white font-bold text-base shadow-lg shadow-brand-blue/20 transition-all duration-200 transform hover:-translate-y-0.5 text-center">
+                        GET STARTED
+                    </a>
+                    <a id="demo-access-btn" href="app.html?demo=true" class="w-full sm:w-auto px-6 py-4 rounded-full border border-brand-border bg-white text-brand-dark font-medium text-base hover:bg-gray-50 transition-all duration-200 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-bolt text-brand-yellow"></i> Quick Demo Access
+                    </a>
+                </div>
+
+                <div class="pt-6 border-t border-brand-border/60 flex items-center justify-center lg:justify-start gap-6 text-xs text-brand-muted font-medium">
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-check text-green-500"></i> 100% Free & Local</span>
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-check text-green-500"></i> Daily PHP Receipt</span>
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-check text-green-500"></i> Private & Safe</span>
+                </div>
+            </div>
+
+            <!-- Right Artwork Card -->
+            <div class="lg:col-span-6 flex justify-center">
+                <div class="relative w-full max-w-lg bg-brand-tint rounded-3xl p-8 sm:p-12 shadow-floating overflow-hidden border border-blue-100 flex flex-col items-center justify-between min-h-[420px]">
+                    <svg class="absolute bottom-0 left-0 right-0 w-full text-brand-blue opacity-90" viewBox="0 0 500 150" preserveAspectRatio="none" fill="currentColor">
+                        <path d="M0,49.98 C150,150 349.81,-49.98 500,49.98 L500,150.00 L0,150.00 Z"></path>
+                    </svg>
+                    <svg class="absolute bottom-0 left-0 right-0 w-full text-brand-yellow opacity-85" viewBox="0 0 500 120" preserveAspectRatio="none" fill="currentColor">
+                        <path d="M0,20 C200,100 300,0 500,40 L500,120 L0,120 Z"></path>
+                    </svg>
+
+                    <div class="relative z-10 self-end bg-white/90 backdrop-blur px-4 py-2 rounded-2xl shadow-md border border-white text-xs font-bold text-brand-blue flex items-center gap-2">
+                        <i class="fa-solid fa-coins text-brand-yellow"></i> ₱ Savings Growing
+                    </div>
+
+                    <div class="relative z-10 my-auto text-center">
+                        <div class="w-36 h-36 mx-auto mb-4 bg-white rounded-3xl shadow-xl flex items-center justify-center border-4 border-brand-tint transform -rotate-3 hover:rotate-0 transition-transform duration-300">
+                            <svg class="w-20 h-20 text-brand-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10h18M7 15h1m4 0h1m-7 4h12a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                <circle cx="16" cy="12" r="1.5" fill="#FFC300" stroke="none" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-dark">A clearer view of your money.</h3>
+                        <p class="text-xs text-brand-muted mt-1">Track every peso spent, calculate daily totals & generate instant receipts.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="w-full py-6 text-center text-xs text-brand-muted border-t border-brand-border/40">
+            BudgetPH · Track . Plan . Save · Made for the Philippines
+        </footer>
+    </section>
+
+    <!-- Hook up JS files -->
+    <script src="js/api.js"></script>
+    <script src="js/landing-page.js"></script>
+</body>
+</html>

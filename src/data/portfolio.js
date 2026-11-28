@@ -1,11 +1,11 @@
 export const portfolioData = {
-  name: "Your Name",
-  role: "CS Student & Software Developer",
+  name: "James Andrei Magallano",
+  role: "IT Student & Software Developer",
   tagline:
     "Building practical web applications, backend systems, and game mechanics.",
   about:
-    "I'm a computer science student focused on full-stack web development and systems programming. I enjoy turning real-world problems into clean, maintainable software—from database-backed web apps to custom Luau game systems.",
-  email: "you@example.com",
+    "I'm a Information Technology student focused on full-stack web development and systems programming. I enjoy turning real-world problems into clean, maintainable software—from database-backed web apps to custom Luau game systems.",
+  email: "jamagallano07@gmail.com",
   githubUrl: "https://github.com/hiro-drei",
   skills: [
     "C#",
@@ -24,9 +24,9 @@ export const portfolioData = {
       description:
         "A locally hosted financial tracking application built to record, categorize, and analyze income and expenses with persistent relational storage.",
       tech: ["C#", "JavaScript", "HTML", "CSS", "MySQL"],
-      isPrivate: true,
-      githubUrl: null,
-      previewUrl: null,
+      isPrivate: false,
+      githubUrl: "https://github.com/joaquingabrielcruz54-jpg/Financial-tracker",
+      previewUrl: "./previews/financial-tracker/index.html",
       hasSubProjects: false,
       highlights: [
         "Designed relational MySQL schema for transactions and categories",
@@ -38,7 +38,7 @@ export const portfolioData = {
       title: "Luau Game Systems",
       subtitle: "Roblox Studio / Luau",
       description:
-        "A collection of modular Luau scripts and gameplay systems—covering player state management, UI interactions, and server-client communication.",
+        "A collection of modular Luau scripts and gameplay systems—covering player state management, UI interactions, and server-client communication. Game Client peneratrion and Game manipulation codes.",
       tech: ["Luau", "Roblox Studio"],
       isPrivate: false,
       githubUrl: "https://github.com/hiro-drei",
@@ -50,18 +50,18 @@ export const portfolioData = {
       ],
       subProjects: [
         {
-          id: "luau-inventory",
-          title: "Inventory & Hotbar System",
+          id: "Sentinel",
+          title: "Clover RPG Script",
           subtitle: "Luau / Client-Server",
           description:
-            "A modular inventory system with item stacking, drag-and-drop hotbar slots, and server-validated item usage.",
-          tech: ["Luau", "RemoteEvents", "Roblox UI"],
+            "A script that has auto-parry system and Mob ESP. It has its own timing adjustment system for auto-parry and has a custom ESP system that can be used in Roblox Clover RPG game.",
+          tech: ["Luau", "RemoteEvents", "Roblox UI", "Exploit Methods"],
           isPrivate: false,
-          githubUrl: "https://github.com/hiro-drei",
+          githubUrl: "https://gist.github.com/hiro-drei/c4c3c8ac6d6d84e35aade88c6e5e8d86",
           previewUrl: null,
           highlights: [
-            "Server-authoritative item validation to prevent exploits",
-            "Responsive hotbar keybind support",
+            "Self Parry Timing Learning",
+            "Mob ESP with Custom UI",
           ],
         },
         {

@@ -1,0 +1,75 @@
+﻿/* Print styles for Receipt (Active Step 2 & Archived Pop-up Modal) */
+@media print {
+    @page {
+        size: auto;
+        margin: 12mm;
+    }
+
+    html,
+    body {
+        height: auto !important;
+        min-height: 0 !important;
+        background: #FFFFFF !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* Hide non-print UI chrome cleanly */
+    #app-sidebar,
+    #sidebar-backdrop,
+    #view-workspace > div > header,
+    #modal-expense,
+    #toast-container,
+    .no-print {
+        display: none !important;
+    }
+
+    /* When the archived receipt modal is open, hide the workspace behind it */
+    body:has(#modal-receipt-preview:not(.hidden)) #view-workspace {
+        display: none !important;
+    }
+
+    #view-workspace,
+    #view-workspace > div,
+    main {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        overflow: visible !important;
+    }
+
+    #modal-receipt-preview:not(.hidden) {
+        position: static !important;
+        inset: auto !important;
+        display: block !important;
+        background: transparent !important;
+        backdrop-filter: none !important;
+        padding: 0 !important;
+        overflow: visible !important;
+    }
+
+        #modal-receipt-preview:not(.hidden) > div {
+            max-width: 640px !important;
+            margin: 0 auto !important;
+        }
+
+        #modal-receipt-preview:not(.hidden) .max-h-56 {
+            max-height: none !important;
+            overflow: visible !important;
+        }
+
+    #printable-receipt,
+    #modal-printable-receipt {
+        position: static !important;
+        width: 100% !important;
+        max-width: 640px !important;
+        margin: 0 auto !important;
+        padding: 24px !important;
+        background: #FFFFFF !important;
+        box-shadow: none !important;
+        border: 1px solid #DCE3F0 !important;
+        border-radius: 16px !important;
+    }
+}
