@@ -1,11 +1,11 @@
 export const portfolioData = {
-  name: "James Andrei Magallano",
-  role: "IT Student & Software Developer",
+  name: "Your Name",
+  role: "CS Student & Software Developer",
   tagline:
     "Building practical web applications, backend systems, and game mechanics.",
   about:
-    "I'm a Information Technology 2nd Year student focused on full-stack web development and systems programming. I enjoy turning real-world problems into clean, maintainable software—from database-backed web apps to custom Luau game systems.",
-  email: "jamagallano07@gmai.com",
+    "I'm a computer science student focused on full-stack web development and systems programming. I enjoy turning real-world problems into clean, maintainable software—from database-backed web apps to custom Luau game systems.",
+  email: "you@example.com",
   githubUrl: "https://github.com/hiro-drei",
   skills: [
     "C#",
@@ -25,7 +25,9 @@ export const portfolioData = {
         "A locally hosted financial tracking application built to record, categorize, and analyze income and expenses with persistent relational storage.",
       tech: ["C#", "JavaScript", "HTML", "CSS", "MySQL"],
       isPrivate: true,
-      githubUrl: "https://github.com/joaquingabrielcruz54-jpg/Financial-tracker.git",
+      githubUrl: null,
+      previewUrl: null,
+      hasSubProjects: false,
       highlights: [
         "Designed relational MySQL schema for transactions and categories",
         "Built C# backend endpoints with a responsive HTML/CSS/JS frontend",
@@ -39,10 +41,44 @@ export const portfolioData = {
         "A collection of modular Luau scripts and gameplay systems—covering player state management, UI interactions, and server-client communication.",
       tech: ["Luau", "Roblox Studio"],
       isPrivate: false,
-      githubUrl: "https://github.com/your-username/luau-projects",
+      githubUrl: "https://github.com/hiro-drei",
+      previewUrl: null,
+      hasSubProjects: true,
       highlights: [
         "Modular client-server architecture using RemoteEvents",
         "Clean, reusable utility modules for gameplay mechanics",
+      ],
+      subProjects: [
+        {
+          id: "luau-inventory",
+          title: "Inventory & Hotbar System",
+          subtitle: "Luau / Client-Server",
+          description:
+            "A modular inventory system with item stacking, drag-and-drop hotbar slots, and server-validated item usage.",
+          tech: ["Luau", "RemoteEvents", "Roblox UI"],
+          isPrivate: false,
+          githubUrl: "https://github.com/hiro-drei",
+          previewUrl: null,
+          highlights: [
+            "Server-authoritative item validation to prevent exploits",
+            "Responsive hotbar keybind support",
+          ],
+        },
+        {
+          id: "luau-combat",
+          title: "Combat & Cooldown Framework",
+          subtitle: "Luau / Gameplay",
+          description:
+            "Lightweight combat handler managing hitboxes, ability cooldowns, and state-machine transitions.",
+          tech: ["Luau", "ModuleScripts"],
+          isPrivate: false,
+          githubUrl: "https://github.com/hiro-drei",
+          previewUrl: null,
+          highlights: [
+            "Reusable cooldown manager across abilities",
+            "Clean state-machine pattern for player actions",
+          ],
+        },
       ],
     },
   ],
