@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { portfolioData } from "./data/portfolio";
 
 export default function App() {
@@ -7,6 +7,15 @@ export default function App() {
 
   const [activeFolder, setActiveFolder] = useState(null);
   const [previewProject, setPreviewProject] = useState(null);
+  const [orbitAngle, setOrbitAngle] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setOrbitAngle(window.scrollY * 0.25);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const displayedProjects = activeFolder ? activeFolder.subProjects : projects;
 
@@ -23,40 +32,82 @@ export default function App() {
       <header className="header">
         <div className="container nav">
           <a href="#top" className="nav-brand">
-            <span className="brand-dot" aria-hidden="true" />
-            {name}
+            {name.split(" ")[0].toUpperCase()}.
           </a>
           <nav className="nav-links" aria-label="Primary">
-            <a href="#about">About</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
+            <a href="#about">ABOUT</a>
+            <a href="#projects">WORK</a>
+            <a href="#contact">CONTACT</a>
           </nav>
         </div>
       </header>
 
       <main id="top">
-        <section className="hero">
-          <div className="container">
-            <div className="status-pill">
-              <span className="status-dot" aria-hidden="true" />
-              {role}
+        <section className="hero-editorial">
+          <div className="container hero-stage">
+            <div className="hero-meta-top">
+              <span>/ {role.toUpperCase()}</span>
+              <span>[ 01 / PORTFOLIO ]</span>
             </div>
-            <h1 className="hero-title">
-              Hi, I&apos;m <span className="gradient-text">{name}</span>.
-            </h1>
-            <p className="hero-tagline">{tagline}</p>
-            <div className="hero-actions">
-              <a href="#projects" className="btn btn-primary">
-                View Projects &rarr;
-              </a>
-              <a
-                href={githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-secondary"
+
+            <div className="hero-centerpiece">
+              <div className="portrait-wrap">
+                <img
+                  src="./avatar.jpg"
+                  alt={name}
+                  className="portrait-img"
+                />
+              </div>
+
+              <div
+                className="halo-orbit"
+                style={{ transform: `rotate(${orbitAngle}deg)` }}
+                aria-label="Programming languages orbit"
               >
-                GitHub Profile
-              </a>
+                {skills.map((skill, idx) => {
+                  const baseAngle = (360 / skills.length) * idx;
+                  return (
+                    <div
+                      key={skill}
+                      className="halo-slot"
+                      style={{
+                        transform: `rotate(${baseAngle}deg) translate(210px) rotate(${-(
+                          baseAngle + orbitAngle
+                        )}deg)`,
+                      }}
+                    >
+                      <div className="halo-card">
+                        <span className="halo-idx">
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <span className="halo-name">{skill}</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="hero-headline-overlay">
+                <span className="hero-im">I&apos;M</span>
+                <h1 className="hero-mega-name">{name.toUpperCase()}</h1>
+              </div>
+            </div>
+
+            <div className="hero-bottom-bar">
+              <p className="hero-tagline">{tagline}</p>
+              <div className="hero-actions">
+                <a href="#projects" className="btn btn-primary">
+                  SEE THE WORK &darr;
+                </a>
+                <a
+                  href={githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-secondary"
+                >
+                  GITHUB &rarr;
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -64,7 +115,7 @@ export default function App() {
         <section id="about" className="section">
           <div className="container">
             <div className="section-header">
-              <p className="section-label">01 / About</p>
+              <p className="section-label">[ 01 / ABOUT ]</p>
               <h2 className="section-title">Background &amp; Stack</h2>
             </div>
             <div className="about-grid">
@@ -95,13 +146,15 @@ export default function App() {
                   >
                     &lt; Back to Projects
                   </button>
-                  <p className="section-label">02 / Projects / {activeFolder.title}</p>
+                  <p className="section-label">
+                    [ 02 / WORK / {activeFolder.title.toUpperCase()} ]
+                  </p>
                   <h2 className="section-title">{activeFolder.title}</h2>
                 </div>
               ) : (
                 <>
-                  <p className="section-label">02 / Projects</p>
-                  <h2 className="section-title">Selected Work</h2>
+                  <p className="section-label">[ 02 / WORK ]</p>
+                  <h2 className="section-title">Selected Projects</h2>
                 </>
               )}
             </div>
@@ -184,7 +237,7 @@ export default function App() {
         <section id="contact" className="section">
           <div className="container">
             <div className="section-header">
-              <p className="section-label">03 / Contact</p>
+              <p className="section-label">[ 03 / CONTACT ]</p>
               <h2 className="section-title">Get in Touch</h2>
             </div>
             <div className="contact-box">
@@ -197,7 +250,7 @@ export default function App() {
               </div>
               <div className="hero-actions">
                 <a href={`mailto:${email}`} className="btn btn-primary">
-                  Email Me
+                  EMAIL ME &rarr;
                 </a>
                 <a
                   href={githubUrl}
@@ -205,7 +258,7 @@ export default function App() {
                   rel="noreferrer"
                   className="btn btn-secondary"
                 >
-                  GitHub
+                  GITHUB &rarr;
                 </a>
               </div>
             </div>
