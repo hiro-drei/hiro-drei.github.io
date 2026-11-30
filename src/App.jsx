@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import Hero from "./components/Hero.jsx";
 import { portfolioData } from "./data/portfolio";
 
 export default function App() {
@@ -7,15 +8,6 @@ export default function App() {
 
   const [activeFolder, setActiveFolder] = useState(null);
   const [previewProject, setPreviewProject] = useState(null);
-  const [orbitAngle, setOrbitAngle] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setOrbitAngle(window.scrollY * 0.25);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   const displayedProjects = activeFolder ? activeFolder.subProjects : projects;
 
@@ -43,74 +35,7 @@ export default function App() {
       </header>
 
       <main id="top">
-        <section className="hero-editorial">
-          <div className="container hero-stage">
-            <div className="hero-meta-top">
-              <span>/ {role.toUpperCase()}</span>
-              <span>[ 01 / PORTFOLIO ]</span>
-            </div>
-
-            <div className="hero-centerpiece">
-              <div className="portrait-wrap">
-                <img
-                  src="./avatar.jpg"
-                  alt={name}
-                  className="portrait-img"
-                />
-              </div>
-
-              <div
-                className="halo-orbit"
-                style={{ transform: `rotate(${orbitAngle}deg)` }}
-                aria-label="Programming languages orbit"
-              >
-                {skills.map((skill, idx) => {
-                  const baseAngle = (360 / skills.length) * idx;
-                  return (
-                    <div
-                      key={skill}
-                      className="halo-slot"
-                      style={{
-                        transform: `rotate(${baseAngle}deg) translate(210px) rotate(${-(
-                          baseAngle + orbitAngle
-                        )}deg)`,
-                      }}
-                    >
-                      <div className="halo-card">
-                        <span className="halo-idx">
-                          {String(idx + 1).padStart(2, "0")}
-                        </span>
-                        <span className="halo-name">{skill}</span>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <div className="hero-headline-overlay">
-                <span className="hero-im">I&apos;M</span>
-                <h1 className="hero-mega-name">{name.toUpperCase()}</h1>
-              </div>
-            </div>
-
-            <div className="hero-bottom-bar">
-              <p className="hero-tagline">{tagline}</p>
-              <div className="hero-actions">
-                <a href="#projects" className="btn btn-primary">
-                  SEE THE WORK &darr;
-                </a>
-                <a
-                  href={githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-secondary"
-                >
-                  GITHUB &rarr;
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
+        <Hero name={name} tagline={tagline} skills={skills} githubUrl={githubUrl} />
 
         <section id="about" className="section">
           <div className="container">
